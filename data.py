@@ -1,19 +1,41 @@
+import csv
 import json
 import urllib.request
 
 URL = (
-    "https://api.open-meteo.com/v1/forecast?latitude=42.35&longitude=-71.11"
-    "&hourly=cloud_cover,temperature_2m&daily=sunset,sunrise"
-    "&temperature_unit=fahrenheit&timezone=America/New_York&forecast_days=2"
+    "https://api.open-meteo.com/v1/forecast?hourly=cloud_cover,temperature_2m&daily=sunset,sunrise"
+    "&temperature_unit=fahrenheit&timezone=auto&forecast_days=2"
 )
 
 
-# Downloads tonight's weather in Boston. It gives back:
-# {"date": "2027-01-06", "sunset": "16:27", "sunrise": "07:13",
-#  "hours": [{"time": "17:00", "clouds": 40, "temperature": 31.5}, ...until 05:00]}
-# clouds: 0 is a clear sky, 100 is all clouds. sunrise is tomorrow's.
-def get_tonight():
-    with urllib.request.urlopen(URL) as response:
+# Reads cities.csv. It gives back a dictionary, where the key is the name of the city:
+# {
+#     "Boston": {"city": "Boston", "country": "US", "latitude": "42.36", "longitude": "-71.06"},
+#     ...one line for every city
+# }
+def get_cities():
+    cities = {}
+    with open("cities.csv", encoding="utf-8") as file:
+        for row in csv.DictReader(file):
+            cities[row["city"]] = row
+    return cities
+
+
+# Downloads tonight's weather in a city, for example "Boston". It gives back something like this:
+# {
+#     "date": "2027-01-06",
+#     "sunset": "16:27",
+#     "sunrise": "07:13",
+#     "hours": [
+#         {"time": "17:00", "clouds": 40, "temperature": 31.5},
+#         ...until 05:00
+#     ]
+# }
+# clouds: 0 is a clear sky, 100 is all clouds.
+def get_tonight(city):
+    place = get_cities()[city]
+    url = f"{URL}&latitude={place['latitude']}&longitude={place['longitude']}"
+    with urllib.request.urlopen(url) as response:
         weather = json.load(response)
 
     hours = []

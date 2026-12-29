@@ -1,9 +1,9 @@
 from page import build_page
 
-# What the visitor sent in the address. To try it, write for example {"city": "New York"}
-VISITOR = {}
+# Try other values here. Online, they come from the address: ?city=Tokyo&hour=23:00
+ARGS = {"city": "Boston", "hour": "21:00"}
 
 with open("page.html", "w", encoding="utf-8") as file:
-    file.write(build_page(VISITOR))
+    file.write(build_page(ARGS))
 
 print("Now open page.html in your browser")
