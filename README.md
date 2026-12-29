@@ -72,10 +72,10 @@ Done with the must-do cards? Pick any of these in any order! For a new part, mak
 | Card | How to start | Done when |
 |---|---|---|
 | The sky above you | Put this in an `<iframe>`: `https://virtualsky.lco.global/embed/index.html?longitude=-71.11&latitude=42.35&projection=stereo&showstarlabels=true&constellations=true` | The page shows tonight's stars with their names |
-| Draw your own star map | After the first sky card: ask AI how to turn a star's position into a place on the screen | The brightest 20 stars are in the right place |
+| Draw your own star map | After the first sky card: look up the 20 brightest stars and write a `stars.csv`. Ask AI how to turn a star's position into a place on the screen | Your 20 stars are in the same places as on the first sky card |
 | The best hour | Find the hour with the fewest clouds | The page says when to go outside, for example at 23:00 |
 | Draw the Moon | Ask AI for an SVG picture of a Moon | The shape matches tonight's Moon |
-| The next 7 nights | In `data.py`, change `forecast_days` to 7. The loop there only reads tonight, so you need a second function for the other nights | It names the best night of the week |
+| The next 7 nights | In `data.py`, change `forecast_days` to 8, because the seventh night ends on the eighth morning. The loop there only reads tonight, so you need a second function for the other nights | It names the best night of the week |
 | Shooting stars | Look up this year's meteor showers and write a `meteors.csv` | It counts the days until the next one |
 
-**To try another city or hour on your laptop,** change `ARGS` in `make_page.py`. Online, they come from the address: `?city=Tokyo&hour=23:00`. Links with `?city=` only work online, because `page.html` on your laptop is a finished file.
+**To try another city or hour on your laptop,** change `ARGS` in `make_page.py`. Online, they come from the address: `?city=Tokyo&hour=23:00`. Links with `?city=` only work online, because `page.html` on your laptop can't run your Python again.
